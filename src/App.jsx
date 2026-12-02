@@ -325,14 +325,14 @@ export default function App() {
     <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-gradient-to-br dark:from-[#0c1322] dark:via-[#121e33] dark:to-[#1a2942] dark:text-slate-100 transition-colors">
       {/* Header */}
       <header className="border-b border-zinc-200 dark:border-slate-800/80 bg-white/80 dark:bg-[#0e1729]/80 backdrop-blur sticky top-0 z-20">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-indigo-600 text-white shadow-sm">
               <Gamepad2 className="w-5 h-5" />
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight leading-none">
-                Meu Backlog
+                GameSaver
               </h1>
               <p className="text-xs text-zinc-500 dark:text-slate-400 mt-1">
                 Catálogo de jogos
@@ -389,7 +389,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-6 space-y-6">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
         {/* Resumo / Abas de Status */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           <button
@@ -494,7 +494,7 @@ export default function App() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {filteredAndSortedGames.map((game) => {
               const statusInfo =
                 STATUS_CONFIG[game.status] || STATUS_CONFIG.esperando;
