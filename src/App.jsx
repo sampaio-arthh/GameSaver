@@ -28,10 +28,10 @@ const CONSOLES = [
   'GBA',
   'Wii U',
   'Wii',
+  'GameCube',
   'Xbox Series X/S',
   'Xbox One',
   'Xbox 360',
-  'Steam Deck',
   'Mobile',
   'Outro'
 ];
@@ -391,4 +391,307 @@ export default function App() {
           <button
             type="button"
             onClick={() => setStatusFilter('todos')}
-            className={`p-3 rounded-xl border text-left transition
+            className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+              statusFilter === 'todos'
+                ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 dark:border-indigo-400/80'
+                : 'border-zinc-200 dark:border-slate-800/90 bg-white dark:bg-slate-900/60 hover:border-zinc-300 dark:hover:border-slate-700'
+            }`}
+          >
+            <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400 block">
+              Todos
+            </span>
+            <span className="text-xl font-bold mt-0.5 block">{counts.todos}</span>
+          </button>
+
+          {Object.entries(STATUS_CONFIG).map(([key, cfg]) => {
+            const Icon = cfg.icon;
+            const active = statusFilter === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setStatusFilter(key)}
+                className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                  active
+                    ? cfg.activeCardClass
+                    : 'border-zinc-200 dark:border-slate-800/90 bg-white dark:bg-slate-900/60 hover:border-zinc-300 dark:hover:border-slate-700'
+                }`}
+              >
+                <div className={`flex items-center justify-between text-xs font-medium ${cfg.textClass}`}>
+                  <span>{cfg.label}</span>
+                  <Icon className="w-3.5 h-3.5" />
+                </div>
+                <span className="text-xl font-bold mt-0.5 block">
+                  {counts[key]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Barra de Busca, Console e Ordenação */}
+        <div className="flex flex-col md:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-zinc-400 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Buscar jogo, console ou anotação..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-slate-800/90 bg-white dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            <select
+              value={consoleFilter}
+              onChange={(e) => setConsoleFilter(e.target.value)}
+              aria-label="Filtrar por console"
+              className="px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-slate-800/90 bg-white dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="todos">Todos os consoles</option>
+              {CONSOLES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+
+            <div className="relative flex items-center">
+              <ArrowUpDown className="w-4 h-4 text-zinc-400 dark:text-slate-400 absolute left-3.5 pointer-events-none" />
+              <select
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value)}
+                aria-label="Ordenar jogos"
+                className="w-full sm:w-auto pl-9 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-slate-800/90 bg-white dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="newest">Adicionados recentemente</option>
+                <option value="oldest">Adicionados há mais tempo</option>
+                <option value="az">Nome (A - Z)</option>
+                <option value="za">Nome (Z - A)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Lista de Jogos */}
+        {filteredAndSortedGames.length === 0 ? (
+          <div className="text-center py-16 px-4 rounded-2xl border border-dashed border-zinc-300 dark:border-slate-700/80 bg-white/50 dark:bg-slate-900/40">
+            <Gamepad2 className="w-10 h-10 mx-auto text-zinc-400 dark:text-slate-500 mb-3 opacity-70" />
+            <h2 className="text-base font-semibold text-zinc-700 dark:text-slate-200">
+              {games.length === 0
+                ? 'Seu backlog está vazio'
+                : 'Nenhum jogo encontrado para este filtro'}
+            </h2>
+            <p className="text-sm text-zinc-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+              {games.length === 0
+                ? 'Clique em "Novo Jogo" no topo para cadastrar o primeiro título que você planeja jogar.'
+                : 'Tente mudar o termo de busca, o console ou o status selecionado.'}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredAndSortedGames.map((game) => {
+              const statusInfo =
+                STATUS_CONFIG[game.status] || STATUS_CONFIG.esperando;
+              const StatusIcon = statusInfo.icon;
+
+              return (
+                <div
+                  key={game.id}
+                  className="group rounded-2xl border border-zinc-200 dark:border-slate-800/90 bg-white dark:bg-slate-900/65 p-4 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md hover:border-zinc-300 dark:hover:border-slate-700 transition"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-zinc-100 text-zinc-700 dark:bg-slate-800 dark:text-slate-300">
+                        {game.console}
+                      </span>
+
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border ${statusInfo.badgeClass}`}
+                      >
+                        <StatusIcon className="w-3 h-3" />
+                        {statusInfo.label}
+                      </span>
+                    </div>
+
+                    <h3 className="font-semibold text-base leading-snug break-words">
+                      {game.title}
+                    </h3>
+
+                    {game.notes && (
+                      <p className="text-xs text-zinc-500 dark:text-slate-400 line-clamp-2">
+                        {game.notes}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="pt-3 border-t border-zinc-100 dark:border-slate-800/80 space-y-2.5">
+                    <div className="flex items-center justify-between text-[11px] text-zinc-400 dark:text-slate-400">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3 h-3" />
+                        Adicionado em {formatDate(game.createdAt)}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <select
+                        value={game.status}
+                        onChange={(e) =>
+                          handleQuickStatusChange(game.id, e.target.value)
+                        }
+                        aria-label="Mudar status"
+                        className="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-slate-700/80 bg-zinc-50 dark:bg-slate-800/70 text-zinc-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      >
+                        {Object.entries(STATUS_CONFIG).map(([key, cfg]) => (
+                          <option key={key} value={key}>
+                            {cfg.label}
+                          </option>
+                        ))}
+                      </select>
+
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(game)}
+                          title="Editar jogo"
+                          className="p-1.5 rounded-lg text-zinc-500 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition cursor-pointer"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteGame(game.id)}
+                          title="Remover jogo"
+                          className="p-1.5 rounded-lg text-zinc-500 dark:text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 dark:hover:text-red-400 transition cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </main>
+
+      {/* Modal Adicionar / Editar */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#111b2e] border border-zinc-200 dark:border-slate-800 shadow-xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-zinc-200 dark:border-slate-800 flex items-center justify-between">
+              <h2 className="font-semibold text-base">
+                {editingGame ? 'Editar Jogo' : 'Adicionar Jogo'}
+              </h2>
+              <button
+                type="button"
+                onClick={closeModal}
+                className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-slate-200 hover:bg-zinc-100 dark:hover:bg-slate-800"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveGame} className="p-5 space-y-4">
+              <div>
+                <label className="block text-xs font-medium text-zinc-600 dark:text-slate-300 mb-1">
+                  Nome do Jogo *
+                </label>
+                <input
+                  type="text"
+                  required
+                  autoFocus
+                  value={formData.title}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, title: e.target.value }))
+                  }
+                  placeholder="Ex: Chrono Trigger"
+                  className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-slate-700 bg-zinc-50 dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-zinc-600 dark:text-slate-300 mb-1">
+                    Console
+                  </label>
+                  <select
+                    value={formData.console}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        console: e.target.value
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-slate-700 bg-zinc-50 dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    {availableConsoles.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-zinc-600 dark:text-slate-300 mb-1">
+                    Status
+                  </label>
+                  <select
+                    value={formData.status}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        status: e.target.value
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-slate-700 bg-zinc-50 dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  >
+                    {Object.entries(STATUS_CONFIG).map(([key, cfg]) => (
+                      <option key={key} value={key}>
+                        {cfg.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-zinc-600 dark:text-slate-300 mb-1">
+                  Anotações (opcional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={formData.notes}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, notes: e.target.value }))
+                  }
+                  placeholder="Ex: Jogar a versão traduzida, recomendação de amigo..."
+                  className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-slate-700 bg-zinc-50 dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="px-4 py-2 rounded-xl text-sm font-medium text-zinc-600 dark:text-slate-300 hover:bg-zinc-100 dark:hover:bg-slate-800 transition"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition cursor-pointer"
+                >
+                  {editingGame ? 'Salvar Alterações' : 'Adicionar'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
