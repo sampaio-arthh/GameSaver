@@ -117,17 +117,6 @@ export default function App() {
     }
   });
 
-  // Inicia no modo escuro por padrão para exibir o degradê azul dessaturado
-  const [darkMode, setDarkMode] = useState(() => {
-    try {
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme !== null) return savedTheme === 'dark';
-      return true;
-    } catch {
-      return true;
-    }
-  });
-
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('todos');
   const [consoleFilter, setConsoleFilter] = useState('todos');
