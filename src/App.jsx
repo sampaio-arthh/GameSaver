@@ -42,7 +42,7 @@ const STATUS_CONFIG = {
     icon: Clock,
     textClass: 'text-amber-600 dark:text-amber-300',
     activeCardClass: 'border-amber-500 bg-amber-50 dark:bg-amber-400/20 dark:border-amber-300',
-    cardClass: 'bg-amber-50/75 border-amber-200/90 hover:border-amber-300 dark:bg-amber-950/20 dark:border-amber-800/40 dark:hover:border-amber-700/60',
+    cardClass: 'bg-amber-100/80 border-amber-300 hover:border-amber-400 dark:bg-amber-500/15 dark:border-amber-500/45 dark:hover:border-amber-400/70',
     badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
   },
   jogando: {
@@ -50,7 +50,7 @@ const STATUS_CONFIG = {
     icon: Play,
     textClass: 'text-blue-600 dark:text-sky-300',
     activeCardClass: 'border-blue-500 bg-blue-50 dark:bg-sky-400/20 dark:border-sky-300',
-    cardClass: 'bg-blue-50/75 border-blue-200/90 hover:border-blue-300 dark:bg-sky-950/25 dark:border-sky-800/40 dark:hover:border-sky-700/60',
+    cardClass: 'bg-blue-100/80 border-blue-300 hover:border-blue-400 dark:bg-sky-500/15 dark:border-sky-400/45 dark:hover:border-sky-400/75',
     badgeClass: 'bg-blue-100 text-blue-800 dark:bg-sky-900/40 dark:text-sky-300 border-blue-200 dark:border-sky-800/60'
   },
   zerado: {
@@ -58,7 +58,7 @@ const STATUS_CONFIG = {
     icon: CheckCircle2,
     textClass: 'text-emerald-600 dark:text-emerald-300',
     activeCardClass: 'border-emerald-500 bg-emerald-50 dark:bg-emerald-400/20 dark:border-emerald-300',
-    cardClass: 'bg-emerald-50/75 border-emerald-200/90 hover:border-emerald-300 dark:bg-emerald-950/20 dark:border-emerald-800/40 dark:hover:border-emerald-700/60',
+    cardClass: 'bg-emerald-100/80 border-emerald-300 hover:border-emerald-400 dark:bg-emerald-500/15 dark:border-emerald-400/45 dark:hover:border-emerald-400/75',
     badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
   },
   platinado: {
@@ -66,7 +66,7 @@ const STATUS_CONFIG = {
     icon: Trophy,
     textClass: 'text-cyan-700 dark:text-slate-100',
     activeCardClass: 'border-cyan-600 bg-cyan-50 dark:bg-slate-200/20 dark:border-slate-200',
-    cardClass: 'bg-slate-100/90 border-slate-300/90 hover:border-slate-400/80 dark:bg-slate-200/[0.07] dark:border-slate-300/25 dark:hover:border-slate-300/45',
+    cardClass: 'bg-cyan-100/65 border-cyan-300/90 hover:border-cyan-400 dark:bg-slate-200/15 dark:border-slate-300/45 dark:hover:border-slate-200/70',
     badgeClass: 'bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-200/15 dark:text-slate-100 dark:border-slate-300/40'
   }
 };
