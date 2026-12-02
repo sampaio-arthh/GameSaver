@@ -325,7 +325,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-slate-200 text-zinc-900 dark:bg-gradient-to-br dark:from-[#0c1322] dark:via-[#121e33] dark:to-[#1a2942] dark:text-slate-100 transition-colors">
       {/* Header */}
       <header className="border-b border-slate-300/80 dark:border-slate-800/80 bg-slate-100/85 dark:bg-[#0e1729]/80 backdrop-blur sticky top-0 z-20">
-        <div className="w-full px-5 sm:px-8 py-4 flex items-center">
+        <div className="w-full px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-indigo-600 text-white shadow-sm">
               <Gamepad2 className="w-5 h-5" />
@@ -338,6 +338,44 @@ export default function App() {
                 Catálogo de jogos
               </p>
             </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImportJSON}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              title="Importar JSON"
+              className="px-3 py-2 rounded-lg border border-slate-300/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-zinc-700 dark:text-slate-200 transition text-sm flex items-center gap-1.5 cursor-pointer"
+            >
+              <Upload className="w-4 h-4" />
+              <span className="hidden sm:inline">Importar</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportJSON}
+              title="Exportar JSON"
+              className="px-3 py-2 rounded-lg border border-slate-300/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-zinc-700 dark:text-slate-200 transition text-sm flex items-center gap-1.5 cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              <span className="hidden sm:inline">Backup</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDarkMode((d) => !d)}
+              title="Alternar tema"
+              className="p-2 rounded-lg border border-slate-300/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-zinc-700 dark:text-slate-200 transition cursor-pointer"
+            >
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
           </div>
         </div>
       </header>
@@ -542,47 +580,6 @@ export default function App() {
           </div>
         )}
       </main>
-
-      {/* Rodapé */}
-      <footer className="border-t border-slate-300/80 dark:border-slate-800/80 bg-slate-100/85 dark:bg-[#0e1729]/80 backdrop-blur mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-center sm:justify-end gap-2">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json,application/json"
-            onChange={handleImportJSON}
-            className="hidden"
-          />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            title="Importar JSON"
-            className="px-3 py-2 rounded-lg border border-slate-300/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-zinc-700 dark:text-slate-200 transition text-sm flex items-center gap-1.5 cursor-pointer"
-          >
-            <Upload className="w-4 h-4" />
-            <span>Importar</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportJSON}
-            title="Exportar JSON"
-            className="px-3 py-2 rounded-lg border border-slate-300/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-zinc-700 dark:text-slate-200 transition text-sm flex items-center gap-1.5 cursor-pointer"
-          >
-            <Download className="w-4 h-4" />
-            <span>Backup</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setDarkMode((d) => !d)}
-            title="Alternar tema"
-            className="p-2 rounded-lg border border-slate-300/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-zinc-700 dark:text-slate-200 transition cursor-pointer"
-          >
-            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-        </div>
-      </footer>
 
       {/* Modal Adicionar / Editar */}
       {isModalOpen && (
