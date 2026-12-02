@@ -507,7 +507,7 @@ export default function App() {
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-white/75 text-zinc-700 dark:bg-slate-800/80 dark:text-slate-300">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border border-zinc-200/80 bg-white/80 text-zinc-700 dark:bg-slate-950/50 dark:border-slate-600/50 dark:text-slate-200">
                         {game.console}
                       </span>
 
