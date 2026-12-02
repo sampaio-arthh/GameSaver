@@ -87,154 +87,33 @@ const STATUS_CONFIG = {
   }
 };
 
-// 16 jogos de demonstração apenas para testar o scroll independente neste preview
-const PREVIEW_SAMPLE_GAMES = [
-  {
-    id: 'demo-1',
-    title: 'Subnautica',
-    console: 'Xbox One',
-    status: 'platinado',
-    notes: 'Todas as conquistas completadas no modo sobrevivência.',
-    createdAt: '2026-12-02T14:20:00.000Z'
-  },
-  {
-    id: 'demo-2',
-    title: 'Pokémon Fire Red',
-    console: 'GBA',
-    status: 'zerado',
-    notes: 'Liga Pokémon vencida com Charizard e Jolteon.',
-    createdAt: '2026-12-02T13:10:00.000Z'
-  },
-  {
-    id: 'demo-3',
-    title: 'Lego Batman 2',
-    console: 'Xbox One',
-    status: 'jogando',
-    notes: 'Coletando os blocos dourados em Gotham.',
-    createdAt: '2026-12-01T21:00:00.000Z'
-  },
-  {
-    id: 'demo-4',
-    title: 'Lego Marvel Superheroes 2',
-    console: 'Xbox One',
-    status: 'jogando',
-    notes: 'Jogando em co-op no fim de semana.',
-    createdAt: '2026-12-01T19:30:00.000Z'
-  },
-  {
-    id: 'demo-5',
-    title: 'The Legend of Zelda: Tears of the Kingdom',
-    console: 'Switch',
-    status: 'jogando',
-    notes: 'Explorando as profundezas e completando santuários.',
-    createdAt: '2026-12-01T15:00:00.000Z'
-  },
-  {
-    id: 'demo-6',
-    title: 'Astro Bot',
-    console: 'PS5',
-    status: 'platinado',
-    notes: 'Todos os bots resgatados e fase final vencida!',
-    createdAt: '2026-11-30T22:15:00.000Z'
-  },
-  {
-    id: 'demo-7',
-    title: 'Pokémon SoulSilver',
-    console: 'DS',
-    status: 'esperando',
-    notes: 'Fazer a jornada completa de Johto e Kanto.',
-    createdAt: '2026-11-30T18:00:00.000Z'
-  },
-  {
-    id: 'demo-8',
-    title: 'Pokémon White',
-    console: 'DS',
-    status: 'esperando',
-    notes: 'Jogar antes do White 2.',
-    createdAt: '2026-11-29T16:45:00.000Z'
-  },
-  {
-    id: 'demo-9',
-    title: 'Pokémon White 2',
-    console: 'DS',
-    status: 'esperando',
-    notes: 'Sequência direta com pós-jogo bem completo.',
-    createdAt: '2026-11-28T15:10:00.000Z'
-  },
-  {
-    id: 'demo-10',
-    title: 'Hades II',
-    console: 'PC',
-    status: 'zerado',
-    notes: 'Rota principal finalizada, falta testar armas ocultas.',
-    createdAt: '2026-11-27T20:30:00.000Z'
-  },
-  {
-    id: 'demo-11',
-    title: 'Pokémon Emerald',
-    console: 'GBA',
-    status: 'esperando',
-    notes: 'Explorar a Battle Frontier.',
-    createdAt: '2026-11-27T11:20:00.000Z'
-  },
-  {
-    id: 'demo-12',
-    title: 'Hollow Knight: Silksong',
-    console: 'Switch',
-    status: 'esperando',
-    notes: 'Jogar no modo portátil.',
-    createdAt: '2026-11-26T18:40:00.000Z'
-  },
-  {
-    id: 'demo-13',
-    title: 'Pokémon Diamond',
-    console: 'DS',
-    status: 'esperando',
-    notes: '',
-    createdAt: '2026-11-26T10:00:00.000Z'
-  },
-  {
-    id: 'demo-14',
-    title: 'Subnautica 2',
-    console: 'PC',
-    status: 'esperando',
-    notes: 'Acompanhar o acesso antecipado.',
-    createdAt: '2026-11-25T09:15:00.000Z'
-  },
-  {
-    id: 'demo-15',
-    title: 'Ghost of Yōtei',
-    console: 'PS5',
-    status: 'esperando',
-    notes: 'Prioridade para as férias.',
-    createdAt: '2026-11-24T22:00:00.000Z'
-  },
-  {
-    id: 'demo-16',
-    title: 'Pokémon X',
-    console: '3DS',
-    status: 'zerado',
-    notes: 'Campanha principal finalizada.',
-    createdAt: '2026-11-23T17:40:00.000Z'
-  }
-];
-
-const STORAGE_KEY = 'gamesaver_preview_v1';
-const THEME_KEY = 'gamesaver_tema_preview_v1';
+const STORAGE_KEY = 'meu_backlog_jogos_v1';
+const THEME_KEY = 'meu_backlog_tema';
 
 export default function App() {
   const [games, setGames] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return PREVIEW_SAMPLE_GAMES;
+      if (!saved) return [];
       const parsed = JSON.parse(saved);
-      if (!Array.isArray(parsed)) return PREVIEW_SAMPLE_GAMES;
+      if (!Array.isArray(parsed)) return [];
       return parsed.map((game) => ({
         ...game,
         createdAt: game.createdAt || new Date().toISOString()
       }));
     } catch {
-      return PREVIEW_SAMPLE_GAMES;
+      return [];
+    }
+  });
+
+  // Respeita o tema salvo ou a preferência do sistema
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme !== null) return savedTheme === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {
+      return false;
     }
   });
 
@@ -278,6 +157,11 @@ export default function App() {
   useEffect(() => {
     try {
       localStorage.setItem(THEME_KEY, darkMode ? 'dark' : 'light');
+      if (darkMode) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
     } catch {
       // Ignora erro de quota no sandbox
     }
