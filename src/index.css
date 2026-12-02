@@ -1,2 +1,45 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: #f8fafc #dbe2ec;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #dbe2ec;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f8fafc;
+  border-radius: 9999px;
+  border: 2px solid #dbe2ec;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Barra de scroll customizada - Modo Escuro (um pouco mais clara que o degradê azul) */
+.dark {
+  scrollbar-color: #2d4368 #0e1729;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0e1729;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2d4368;
+  border-radius: 9999px;
+  border: 2px solid #0e1729;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3d5785;
+}
